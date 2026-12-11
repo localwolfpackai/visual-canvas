@@ -28,7 +28,7 @@ Because Visual Canvas relies entirely on vanilla web technologies, getting start
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/your-username/visual-canvas.git
+git clone https://github.com/localwolfpackai/visual-canvas.git
 cd visual-canvas
 ```
 
