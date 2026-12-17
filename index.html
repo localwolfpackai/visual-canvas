@@ -69,6 +69,8 @@
     inset: 0;
     overflow: hidden;
     cursor: grab;
+    /* Without this a phone treats a finger drag as a page scroll and cancels the pan */
+    touch-action: none;
     /* DESIGN: Dot grid gives spatial reference without being heavy */
     background-image: radial-gradient(circle, var(--canvas-dot) 1px, transparent 1px);
     background-size: 24px 24px;
@@ -727,6 +729,31 @@
   /* DESIGN: Restored cards skip entrance animation */
   .card.restored {
     animation: none;
+  }
+
+  /* ── Phones ──────────────────────────────────── */
+  @media (max-width: 640px) {
+    /* The toolbar is wider than a phone: pin it to both edges and let it scroll sideways */
+    #toolbar {
+      left: 12px;
+      right: 12px;
+      transform: none;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    #toolbar::-webkit-scrollbar { display: none; }
+    #toolbar > * { flex-shrink: 0; }
+
+    /* Invisible 44px tap area; it fills the toolbar's own 6px padding, so nothing moves */
+    .toolbar-btn { position: relative; }
+    .toolbar-btn::after {
+      content: '';
+      position: absolute;
+      inset: -6px 0;
+    }
+
+    /* Keep the minimap clear of the help badge */
+    #minimap { width: 132px; }
   }
 </style>
 </head>
