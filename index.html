@@ -3,7 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Canvas — Lupo Studios</title>
+<title>Visual Canvas · HumanLup</title>
+<meta name="description" content="A spatial canvas for organizing ideas, tools, and AI collaborations.">
+<meta property="og:title" content="Visual Canvas · HumanLup">
+<meta property="og:description" content="A spatial canvas for organizing ideas, tools, and AI collaborations.">
+<meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <style>
   /* ── Reset & Base ────────────────────────────── */
@@ -65,6 +69,8 @@
     inset: 0;
     overflow: hidden;
     cursor: grab;
+    /* Without this a phone treats a finger drag as a page scroll and cancels the pan */
+    touch-action: none;
     /* DESIGN: Dot grid gives spatial reference without being heavy */
     background-image: radial-gradient(circle, var(--canvas-dot) 1px, transparent 1px);
     background-size: 24px 24px;
@@ -724,6 +730,31 @@
   .card.restored {
     animation: none;
   }
+
+  /* ── Phones ──────────────────────────────────── */
+  @media (max-width: 640px) {
+    /* The toolbar is wider than a phone: pin it to both edges and let it scroll sideways */
+    #toolbar {
+      left: 12px;
+      right: 12px;
+      transform: none;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    #toolbar::-webkit-scrollbar { display: none; }
+    #toolbar > * { flex-shrink: 0; }
+
+    /* Invisible 44px tap area; it fills the toolbar's own 6px padding, so nothing moves */
+    .toolbar-btn { position: relative; }
+    .toolbar-btn::after {
+      content: '';
+      position: absolute;
+      inset: -6px 0;
+    }
+
+    /* Keep the minimap clear of the help badge */
+    #minimap { width: 132px; }
+  }
 </style>
 </head>
 <body>
@@ -993,7 +1024,7 @@ const DEFAULT_CARDS_HTML = `
         </div>
       </div>
       <div class="card-body" style="min-height: 80px; font-style: italic; color: var(--text-light);">
-        Send me apps, links, ideas — I'll add them as cards on this canvas or save to memory if they're worth keeping.
+        Send me apps, links, ideas. I'll add them as cards on this canvas or save to memory if they're worth keeping.
       </div>
     </div>
 
@@ -1023,7 +1054,7 @@ const DEFAULT_CARDS_HTML = `
         <strong>Scroll</strong> to zoom in/out.<br>
         <strong>Click + drag</strong> background to pan.<br>
         <strong>Toolbar</strong> to add new cards.<br><br>
-        This is a living board — we'll build it out as you send me stuff.
+        This is a living board. We'll build it out as you send me stuff.
       </div>
     </div>
 `;
